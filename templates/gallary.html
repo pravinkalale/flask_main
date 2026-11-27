@@ -1,12 +1,142 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Gallery | Student Portal</title>
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
 </head>
+
 <body>
+
     {% include 'nav.html' %}
-    <h2>this is gallary</h2>
+
+    <!-- Gallery Heading -->
+    <div class="container py-5">
+
+        <div class="text-center mb-5">
+
+            <h1 class="fw-bold">Our Gallery</h1>
+
+            <p class="text-secondary">
+                Explore our student activities and learning environment.
+            </p>
+
+        </div>
+
+        <!-- Gallery Images -->
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <img src="https://placehold.co/600x400?text=Classroom"
+                    class="card-img-top" alt="Classroom">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Classroom</h5>
+                        <p class="card-text">Students learning together.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <img src="https://placehold.co/600x400?text=Computer+Lab"
+                    class="card-img-top" alt="Computer Lab">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Computer Lab</h5>
+                        <p class="card-text">Practical computer learning.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <img src="https://placehold.co/600x400?text=Group+Study"
+                    class="card-img-top" alt="Group Study">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Group Study</h5>
+                        <p class="card-text">Learning through teamwork.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <img src="https://placehold.co/600x400?text=Activities"
+                    class="card-img-top" alt="Activities">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Activities</h5>
+                        <p class="card-text">Participating in activities.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <img src="https://placehold.co/600x400?text=Library"
+                    class="card-img-top" alt="Library">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Library</h5>
+                        <p class="card-text">Reading and gaining knowledge.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <img src="https://placehold.co/600x400?text=Projects"
+                    class="card-img-top" alt="Projects">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Projects</h5>
+                        <p class="card-text">Building practical projects.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </body>
 </html>

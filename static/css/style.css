@@ -1,0 +1,53 @@
+
+/* General Styling */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #dce0e4;
+}
+
+
+/* Navbar Styling */
+
+.navbar {
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+
+/* Heading Styling */
+
+
+
+
+/* Card Styling */
+
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+
+/* Button Styling */
+
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+
+/* Gallery Image Styling */
+
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+}

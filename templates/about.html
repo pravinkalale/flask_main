@@ -1,13 +1,107 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>About Us | Student Portal</title>
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 </head>
+
 <body>
+
     {% include 'nav.html' %}
-    <h2>About form</h2>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem, earum eius iure voluptates enim quibusdam corrupti recusandae rerum quidem minima officia illum nemo expedita totam architecto aliquid, pariatur nesciunt? Distinctio?</p>
+
+    <!-- About Section -->
+    <div class="container py-5">
+
+        <div class="text-center mb-5">
+
+            <h1 class="fw-bold">About Our Portal</h1>
+
+            <p class="text-secondary">
+                Learn more about our Student Registration Portal.
+            </p>
+
+        </div>
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+                <div class="bg-light p-4 rounded text-center" >
+
+                    <h2>Who We Are?</h2>
+
+                    <p>
+                        Student Portal is a simple platform designed
+                        to make student registration easy and convenient.
+                        Students can explore our website and register
+                        through an online registration form.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="bg-light p-5 rounded text-center">
+
+                    <h3>Student Portal</h3>
+
+                    <p>
+                        Your Learning Journey Starts Here!
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Mission and Vision -->
+        <div class="row mt-5 g-4">
+
+            <div class="col-md-6">
+
+                <div class="card p-4 h-100 shadow-sm">
+
+                    <h3 class="text-primary">Our Mission</h3>
+
+                    <p>
+                        To provide students with a simple and
+                        user-friendly registration experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card p-4 h-100 shadow-sm">
+
+                    <h3 class="text-success">Our Vision</h3>
+
+                    <p>
+                        To make student information and registration
+                        accessible through a digital platform.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </body>
 </html>
