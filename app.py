@@ -2,6 +2,7 @@ import sqlite3 as sq
 from flask import *
 
 app=Flask(__name__)
+app.secret_key="india@11"
 
 @app.route("/")
 def home():
@@ -15,9 +16,9 @@ def regi():
 def about():
     return render_template("about.html")
 
-@app.route("/login")
-def login():
-    return render_template("login.html")
+# @app.route("/login")
+# def login():
+#     return render_template("login.html")
 
 @app.route("/gallary")
 def gallary():
@@ -103,7 +104,50 @@ def profilesave():
     else:
         return "Something went wrong"
         
-    
+@app.route("/login")
+def login():
+    return render_template("login.html")
+
+@app.route("/logincheck", methods = ["GET","POST"])
+def logincheck():
+    if request.method=="POST":
+        un = request.form["email"]
+        ps = request.form["password"]
+        
+        con = sq.connect("flask1.db")
+        cur = con.cursor()
+        cur.execute("select * from student where email = ? and password = ?",[un,ps])
+        data=cur.fetchall()
+        
+        if data:
+            session["username"]=un     #session start
+            
+            # return redirect(url_for("dashboard"))
+            return "<script> window.alert('login Successfully');window.location.href='/dashboard';</script>"
+        else:
+            # return redirect(url_for("login"))
+            return "<script> window.alert('login Failed');window.location.href='/login';</script>"
+    else:
+        return "Something went wrong"  
+
+@app.route("/dashboard")
+def dashboard():
+    if session.get("username") is not None:
+        un = session.get("username")
+        
+        con = sq.connect("flask1.db")
+        cur=con.cursor()
+        cur.execute("select * from student where email=?",[un])
+        data = cur.fetchone()
+        
+        return render_template("dashboard.html",data=data)        
+    else:
+        return redirect(url_for("login"))
+ 
+@app.route("/logout")   
+def logout():
+    session.pop('session',None)            #session end
+    return redirect(url_for("login"))
 
 if __name__=="__main__":
     app.run(debug=True)
