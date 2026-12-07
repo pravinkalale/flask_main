@@ -16,9 +16,6 @@ def regi():
 def about():
     return render_template("about.html")
 
-# @app.route("/login")
-# def login():
-#     return render_template("login.html")
 
 @app.route("/gallary")
 def gallary():
@@ -28,7 +25,7 @@ def gallary():
 def formsave():
     if request.method=="POST":
         fn = request.form["name"]
-        em = request.form["email"]
+        em = request.form["email"].strip().lower()
         ps = request.form["password"]
         cn = request.form["contact"]
         gn = request.form["gender"]
@@ -37,10 +34,26 @@ def formsave():
         
         con = sq.connect("flask1.db")
         cur=con.cursor()
+        
+        # Check existing email 
+        cur.execute(
+            "SELECT * FROM student WHERE LOWER(email) = ?",
+            (em,)
+        )
+        
+        data = cur.fetchone()
+        
+        if data:
+            con.close()
+            flash("This email is already registered!", "danger")
+            return redirect(url_for("regi"))
+        
         cur.execute("insert into student(name, email, password, contact, gender, course, address) values(?,?,?,?,?,?,?)",[fn,em,ps,cn,gn,cr,ad])
         
         con.commit()
         con.close()
+        
+        flash("Registration successfull", "success")
         return redirect(url_for("viewdata"))
     else:
         return "Something went wrong" 
@@ -48,6 +61,10 @@ def formsave():
 
 @app.route('/viewdata')
 def viewdata():
+    
+    #Check admin session 
+    if session.get("admin") !=True:
+        return redirect(url_for("admin_login"))
 
     con = sq.connect("flask1.db")
     cur = con.cursor()
@@ -61,16 +78,26 @@ def viewdata():
 
 @app.route("/delete/<int:id>")
 def delete(id):
+    if session.get("admin") != True:
+        return redirect(url_for("admin_login"))
+    
     con=sq.connect("flask1.db")
     cur=con.cursor()
     cur.execute("delete from student where id=?",[id])
     
     con.commit()
+    con.close()
+    
+    flash("Student deleted successfully!", "success")
     
     return redirect(url_for("viewdata"))  
 
 @app.route("/update/<int:id>")
 def update(id):
+    #check admin session 
+    if session.get("admin") != True:
+        return redirect(url_for("admin_login"))
+    
     con=sq.connect("flask1.db")
     cur=con.cursor()
     cur.execute("select * from student where id=?",[id])
@@ -78,6 +105,10 @@ def update(id):
     
     con.close()
     
+    if data is None:
+        flash("Student not found!", "danger")
+        return redirect(url_for("viewdata"))
+     
     return render_template("update.html",data=data)  
         
 @app.route("/profilesave", methods =["GET","POST"])
@@ -122,8 +153,9 @@ def logincheck():
         if data:
             session["username"]=un     #session start
             
-            # return redirect(url_for("dashboard"))
-            return "<script> window.alert('login Successfully');window.location.href='/dashboard';</script>"
+            flash("Login Successfully!", "success")
+            return redirect(url_for("dashboard"))
+            # return "<script> window.alert('login Successfully');window.location.href='/dashboard';</script>"
         else:
             # return redirect(url_for("login"))
             return "<script> window.alert('login Failed');window.location.href='/login';</script>"
@@ -132,22 +164,59 @@ def logincheck():
 
 @app.route("/dashboard")
 def dashboard():
-    if session.get("username") is not None:
-        un = session.get("username")
-        
-        con = sq.connect("flask1.db")
-        cur=con.cursor()
-        cur.execute("select * from student where email=?",[un])
-        data = cur.fetchone()
-        
-        return render_template("dashboard.html",data=data)        
-    else:
+    if session.get("username") is None:
         return redirect(url_for("login"))
+    
+    un = session.get("username")
+        
+    con = sq.connect("flask1.db")
+    cur=con.cursor()
+    
+    cur.execute("select * from student where email=?",[un])
+    data = cur.fetchone()
+    
+    con.close()
+    
+    if data is None:
+        session.pop("username",None)
+        return redirect(url_for("login"))
+        
+    return render_template("dashboard.html",data=data)        
+
  
 @app.route("/logout")   
 def logout():
     session.pop('session',None)            #session end
     return redirect(url_for("login"))
+
+@app.route("/admin")
+def admin_login():
+    return render_template("admin_login.html")
+
+@app.route("/admincheck", methods=["GET","POST"])
+def admincheck():
+    if request.method == "POST":
+        un = request.form["username"]
+        ps = request.form["password"]
+        
+        if un == "admin" and ps == "admin123":
+            session["admin"] = True
+            
+            return redirect(url_for("viewdata"))
+        else:
+            flash("Invalid Admin Username or Password!", "danger")
+            return redirect(url_for("admin_login"))
+    
+    return redirect(url_for("admin_login"))
+
+@app.route("/adminlogout")
+def adminlogout():
+
+    session.pop("admin", None)
+
+    flash("Admin logged out successfully!", "success")
+
+    return redirect(url_for("admin_login"))
 
 if __name__=="__main__":
     app.run(debug=True)

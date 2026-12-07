@@ -18,11 +18,59 @@
 <body>
     {% include 'nav.html' %}
 
-    <h2>Welcome {{session["username"]}} </h2>
+    <div class="container mt-5">
+        <!--Welcome Section -->
+        <div class="card shadow p-4 mb-4">
+            <h2>Welcome {{session["username"]}} 👋</h2>
+            <p class="text-muted mb-0">
+                Welcome to your Student Portal Dashboard.
+            </p>
+        </div>
 
-    <h3><p> Reg Id:{{data[0]}} </p></h3>
-    <h3><p> Welcome {{data[1]}} Now you are our Student</p></h3>
+        <!-- Student Profile -->
+         <div class="card shadow p-4">
+            <h3 class="mb-4">My Profile</h3>
 
-    <a href="/logout" class="btn btn-primary">logout</a>
+            <table class="table table-bordred table-striped">
+                <tr>
+                    <th>Full Name</th>
+                    <td>{{data[1]}}</td>
+                </tr>
+
+                <tr>
+                    <th>Email</th>
+                    <td>{{data[2]}}</td>
+                </tr>
+
+                <tr>
+                    <th>Contact</th>
+                    <td>{{data[4]}}</td>
+                </tr>
+
+                <tr>
+                    <th>Gender</th>
+                    <td>{{data[5]}}</td>
+                </tr>
+
+                <tr>
+                    <th>Address</th>
+                    <td>{{data[7]}}</td>
+                </tr>
+            </table>
+
+            <div class="alert alert-info">
+                You can view your profile details here.
+                For any changes, please contact the administrator.
+            </div>
+
+            <a href="{{url_for('logout')}}"
+                class="btn btn-danger">
+                Logout
+            </a>
+         </div>
+    </div>
+
+    
+
 </body>
 </html>
