@@ -1,7 +1,33 @@
 import sqlite3 as sq
 from flask import *
+import os
 
 app=Flask(__name__)
+
+DATABASE = os.path.join(app.root_path, "flask1.db")
+
+def init_db():
+    con = sq.connect(DATABASE)
+    cur = con.cursor()
+
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS student (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT,
+            email TEXT,
+            password TEXT,
+            contact TEXT,
+            gender TEXT,
+            course TEXT,
+            address TEXT
+        )
+    """)
+
+    con.commit()
+    con.close()
+
+init_db()
+
 app.secret_key="india@11"
 
 @app.route("/")
@@ -32,7 +58,7 @@ def formsave():
         cr = request.form["course"]
         ad = request.form["address"]
         
-        con = sq.connect("flask1.db")
+        con = sq.connect(DATABASE)
         cur=con.cursor()
         
         # Check existing email 
@@ -66,7 +92,7 @@ def viewdata():
     if session.get("admin") !=True:
         return redirect(url_for("admin_login"))
 
-    con = sq.connect("flask1.db")
+    con = sq.connect(DATABASE)
     cur = con.cursor()
 
     cur.execute("SELECT * FROM student")
@@ -81,7 +107,7 @@ def delete(id):
     if session.get("admin") != True:
         return redirect(url_for("admin_login"))
     
-    con=sq.connect("flask1.db")
+    con=sq.connect(DATABASE)
     cur=con.cursor()
     cur.execute("delete from student where id=?",[id])
     
@@ -98,7 +124,7 @@ def update(id):
     if session.get("admin") != True:
         return redirect(url_for("admin_login"))
     
-    con=sq.connect("flask1.db")
+    con=sq.connect(DATABASE)
     cur=con.cursor()
     cur.execute("select * from student where id=?",[id])
     data = cur.fetchone()
@@ -124,7 +150,7 @@ def profilesave():
         cr = request.form["course"]
         ad = request.form["address"]
         
-        con=sq.connect("flask1.db")
+        con=sq.connect(DATABASE)
         cur= con.cursor()
         cur.execute(""" update student set name=?, email=?, password=?, contact=?, gender=?, course=?, address=? where id=?""",[fn,em,ps,cn,gn,cr,ad,id])
         
@@ -145,7 +171,7 @@ def logincheck():
         un = request.form["email"]
         ps = request.form["password"]
         
-        con = sq.connect("flask1.db")
+        con = sq.connect(DATABASE)
         cur = con.cursor()
         cur.execute("select * from student where email = ? and password = ?",[un,ps])
         data=cur.fetchall()
@@ -169,7 +195,7 @@ def dashboard():
     
     un = session.get("username")
         
-    con = sq.connect("flask1.db")
+    con = sq.connect(DATABASE)
     cur=con.cursor()
     
     cur.execute("select * from student where email=?",[un])
