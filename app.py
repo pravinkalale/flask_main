@@ -212,7 +212,8 @@ def dashboard():
  
 @app.route("/logout")   
 def logout():
-    session.pop('session',None)            #session end
+    session.pop('username',None)            #session end
+    flash ("Logged out successfully!", "success")
     return redirect(url_for("login"))
 
 @app.route("/admin")
