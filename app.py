@@ -80,7 +80,7 @@ def formsave():
         con.close()
         
         flash("Registration successfull", "success")
-        return redirect(url_for("viewdata"))
+        return redirect(url_for("login"))
     else:
         return "Something went wrong" 
     
